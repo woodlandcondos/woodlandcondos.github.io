@@ -1,0 +1,17 @@
+# Paste your Formspree address here, like https://formspree.io/f/abcdwxyz
+# The contact form stays off until this is filled in.
+form_endpoint: ""
+contact_intro: "Have a question, concern or request for the board or property management? Send us a message and we'll get back to you."
+subjects:
+  - General question
+  - Maintenance request
+  - Board or meetings
+  - Billing or dues
+  - Other
+about:
+  - title: Our Community
+    text: Woodland Condominiums was founded in 1980 in Decatur, Illinois. Today, our community includes 101 homes, with 51 owner-occupied units.
+  - title: Smoke-Free Community
+    text: Woodland Condominiums is smoke-free. Smoking is permitted outdoors and on balconies, but is prohibited inside units and in all common areas.
+  - title: Board Meetings
+    text: The association board meets monthly, on the second Tuesday. Owners are welcome to attend, stay informed, and share their questions and ideas.

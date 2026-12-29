@@ -1,0 +1,12 @@
+# Site name and description. Everything else is edited in _data/site.yml or Pages CMS.
+title: Woodland Condominiums
+description: News, documents and contact information for Woodland Condominiums in Decatur, Illinois.
+lang: en
+
+timezone: America/Chicago
+permalink: /news/:title/
+future: true
+exclude: [README.md]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }

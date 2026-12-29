@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{%- assign s = site.data.site -%}
+<section id="about" class="about">
+	<div class="wrap">
+		<h1>About Woodland</h1>
+		<div class="cards">
+			{% for card in s.about %}
+			<div class="card">
+				<h2>{{ card.title | escape }}</h2>
+				<p>{{ card.text | escape }}</p>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+</section>
+
+<section id="news" class="news">
+	<div class="wrap narrow">
+		<h2 class="section-title">News &amp; Announcements</h2>
+		{% for post in site.posts limit: 5 %}{% include post.html post=post %}{% else %}<p class="empty">No announcements right now. Check back soon.</p>{% endfor %}
+		{% if site.posts.size > 5 %}<div class="pager"><a class="older" href="{{ '/news/' | relative_url }}">All news &rarr;</a></div>{% endif %}
+	</div>
+</section>
+
+<section id="documents" class="docs">
+	<div class="wrap narrow">
+		<h2 class="section-title">Documents</h2>
+		{% assign types = '.pdf,.doc,.docx,.xls,.xlsx,.txt' | split: ',' %}
+		{% assign files = site.static_files | sort: 'basename' %}
+		{% capture list %}{% for f in files %}{% assign ext = f.extname | downcase %}{% assign dir = f.path | slice: 0, 11 %}{% if dir == '/documents/' and types contains ext %}
+			<li><a href="{{ f.path | relative_url | escape }}"><span>{{ f.basename | replace: '-', ' ' | replace: '_', ' ' | escape }}</span><small>{{ ext | remove: '.' | upcase }}</small></a></li>{% endif %}{% endfor %}{% endcapture %}
+		{% if list contains '<li>' %}<ul>{{ list }}</ul>{% else %}<p class="empty">No documents have been posted yet.</p>{% endif %}
+	</div>
+</section>
+
+<section id="contact" class="contact">
+	<div class="wrap">
+		<h2 class="section-title">Contact Management</h2>
+		<p class="intro">{{ s.contact_intro | escape }}</p>
+		{% if s.form_endpoint contains 'https://' %}
+		<form id="contact-form" method="post" action="{{ s.form_endpoint | strip | escape }}">
+			<p class="error" role="alert" hidden>Sorry, your message couldn’t be sent. Please try again later.</p>
+			<div class="trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+			<label class="half">First Name * <input name="first_name" required maxlength="80" autocomplete="given-name"></label>
+			<label class="half">Last Name * <input name="last_name" required maxlength="80" autocomplete="family-name"></label>
+			<label class="half">Email * <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+			<label class="half">Phone <input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+			<label class="third">Unit Number * <input name="unit" required maxlength="20"></label>
+			<label class="two-thirds">Subject *
+				<select name="subject" required>
+					<option value="">Choose one</option>
+					{% for x in s.subjects %}<option>{{ x | escape }}</option>{% endfor %}
+				</select>
+			</label>
+			<label>Message * <textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+			<button type="submit">Submit</button>
+		</form>
+		{% else %}<p class="notice">The contact form isn’t available yet.</p>{% endif %}
+	</div>
+</section>

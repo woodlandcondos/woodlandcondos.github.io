@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{%- capture img -%}src="{{ '/assets/' | relative_url }}{%- endcapture -%}
+{%- capture doc -%}href="{{ '/documents/' | relative_url }}{%- endcapture -%}
+<section class="single">
+	<div class="wrap narrow">
+		<a class="back" href="{{ '/news/' | relative_url }}">&larr; All news</a>
+		<article>
+			<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+			<h1>{{ page.title | escape }}</h1>
+			<div class="prose">{{ content | replace: 'src="/assets/', img | replace: 'href="/documents/', doc }}</div>
+		</article>
+	</div>
+</section>

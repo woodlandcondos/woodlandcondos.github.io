@@ -1,0 +1,12 @@
+---
+layout: default
+title: News & Announcements
+permalink: /news/
+---
+<section class="single">
+	<div class="wrap narrow">
+		<a class="back" href="{{ '/' | relative_url }}">&larr; Home</a>
+		<h1>News &amp; Announcements</h1>
+		{% for post in site.posts %}{% include post.html post=post %}{% else %}<p>No announcements right now. Check back soon.</p>{% endfor %}
+	</div>
+</section>
