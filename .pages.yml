@@ -1,0 +1,45 @@
+media:
+  - name: images
+    label: Images
+    input: assets/images
+    output: /assets/images
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: safe
+  - name: documents
+    label: Documents
+    input: documents
+    output: /documents
+    extensions: [pdf, doc, docx, xls, xlsx, txt]
+
+content:
+  - name: posts
+    label: News & Announcements
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, published]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: published, label: Show on the website, type: boolean, default: true }
+      - name: body
+        label: Announcement
+        type: rich-text
+        options:
+          media: images
+
+  - name: site
+    label: About & contact form
+    type: file
+    path: _data/site.yml
+    fields:
+      - name: about
+        label: About cards
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }
+      - { name: contact_intro, label: Text above the contact form, type: text }
+      - { name: subjects, label: Subject choices, type: string, list: true }
+      - { name: form_endpoint, label: Formspree address, type: string }
