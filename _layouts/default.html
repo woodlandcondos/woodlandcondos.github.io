@@ -47,13 +47,49 @@
 	// Send the contact form without leaving the page
 	var form = document.getElementById('contact-form');
 	if (!form) return;
+
+	// Show the unit number and subjects that go with the "I am" choice
+	var role = form.elements.i_am, unit = form.elements.unit, subject = form.elements.subject, last;
+	function updateComplaint() {
+		var complaint = /complaint/i.test(subject.value);
+		form.querySelectorAll('.complaint-only').forEach(function (field) {
+			field.hidden = !complaint;
+			field.querySelector('input').disabled = !complaint;
+		});
+		// The incident can't be in the future
+		var now = new Date();
+		form.elements.incident_date.max = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+	}
+	function updateFields() {
+		if (role.selectedIndex === last) return;
+		last = role.selectedIndex;
+		var choice = role.options[last], needsUnit = choice.hasAttribute('data-unit');
+		var subjects = JSON.parse(choice.getAttribute('data-subjects')) || [];
+		document.getElementById('unit-field').hidden = !needsUnit;
+		unit.required = needsUnit;
+		unit.disabled = !needsUnit;
+		// With only one subject there is nothing to choose, so send it automatically
+		document.getElementById('subject-field').hidden = subjects.length < 2;
+		subject.disabled = !subjects.length;
+		subject.length = 0;
+		if (subjects.length > 1) subject.add(new Option('Choose one', ''));
+		subjects.forEach(function (name) { subject.add(new Option(name)); });
+		updateComplaint();
+	}
+	role.addEventListener('change', updateFields);
+	subject.addEventListener('change', updateComplaint);
+	window.addEventListener('pageshow', updateFields);
+	updateFields();
+
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
 		var send = form.querySelector('button'), error = form.querySelector('.error');
 		error.hidden = true;
 		send.disabled = true;
 		send.textContent = 'Sending…';
-		fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+		var data = new FormData(form), time = data.get('incident_time');
+		if (time) data.set('incident_time', new Date('2000-01-01T' + time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }));
+		fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
 			.then(function (r) {
 				if (!r.ok) throw new Error(r.status);
 				var done = document.createElement('p');

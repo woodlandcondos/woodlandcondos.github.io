@@ -49,23 +49,33 @@ layout: default
 
 <section id="contact" class="contact">
 	<div class="wrap">
-		<h2 class="section-title">Contact Management</h2>
+		<h2 class="section-title">Contact the Board</h2>
 		<p class="intro">{{ s.contact_intro | escape }}</p>
 		{% if s.form_endpoint contains 'https://' %}
 		<form id="contact-form" method="post" action="{{ s.form_endpoint | strip | escape }}">
 			<p class="error" role="alert" hidden>Sorry, your message couldn’t be sent. Please try again later.</p>
 			<div class="trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+			<label>I am: *
+				<select name="i_am" required>
+					<option value="">Choose one</option>
+					{% for r in s.roles %}<option{% if r.unit %} data-unit{% endif %} data-subjects="{{ r.subjects | jsonify | escape }}">{{ r.label | escape }}</option>{% endfor %}
+				</select>
+			</label>
 			<label class="half">First Name * <input name="first_name" required maxlength="80" autocomplete="given-name"></label>
 			<label class="half">Last Name * <input name="last_name" required maxlength="80" autocomplete="family-name"></label>
 			<label class="half">Email * <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
 			<label class="half">Phone <input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
-			<label class="third">Unit Number * <input name="unit" required maxlength="20"></label>
-			<label class="two-thirds">Subject *
+			<label class="third" id="unit-field">My Unit Number * <input name="unit" maxlength="60" pattern=".*\S.*" title="Enter your unit number"></label>
+			<label class="two-thirds" id="subject-field">Subject *
 				<select name="subject" required>
 					<option value="">Choose one</option>
-					{% for x in s.subjects %}<option>{{ x | escape }}</option>{% endfor %}
+					{% assign subjects = '' | split: '' %}{% for r in s.roles %}{% if r.subjects %}{% assign subjects = subjects | concat: r.subjects %}{% endif %}{% endfor %}{% assign subjects = subjects | uniq %}
+					{% for x in subjects %}<option>{{ x | escape }}</option>{% endfor %}
 				</select>
 			</label>
+			<label class="complaint-only">My complaint is about <strong>unit</strong> <input name="complaint_about_unit" maxlength="60"><small>Leave this blank if you don’t know, or if it isn’t about a specific unit.</small></label>
+			<label class="half complaint-only">Date of Incident * <input name="incident_date" type="date" required><small>If it’s ongoing, use the most recent date.</small></label>
+			<label class="half complaint-only">Time of Incident * <input name="incident_time" type="time" required><small>Your best guess is fine.</small></label>
 			<label>Message * <textarea name="message" rows="5" required maxlength="5000"></textarea></label>
 			<button type="submit">Submit</button>
 		</form>

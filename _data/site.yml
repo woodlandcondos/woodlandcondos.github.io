@@ -1,13 +1,18 @@
 # Paste your Formspree address here, like https://formspree.io/f/abcdwxyz
 # The contact form stays off until this is filled in.
-form_endpoint: ""
-contact_intro: "Have a question, concern or request for the board or property management? Send us a message and we'll get back to you."
-subjects:
-  - General question
-  - Maintenance request
-  - Board or meetings
-  - Billing or dues
-  - Other
+form_endpoint: "https://formspree.io/f/maejkeoa"
+contact_intro: "Have a question, concern or request for the board? Send us a message and we'll get back to you."
+roles:
+  - label: A current resident or owner
+    unit: true
+    subjects:
+      - General Question
+      - Complaint
+      - Other
+  - label: Not a current resident or owner
+    unit: false
+    subjects:
+      - General Question
 about:
   - title: Our Community
     icon: home

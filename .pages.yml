@@ -51,5 +51,12 @@ content:
           - { name: big_label, label: Words under the large number, type: string }
           - { name: text, label: Text, type: text, required: true }
       - { name: contact_intro, label: Text above the contact form, type: text }
-      - { name: subjects, label: Subject choices, type: string, list: true }
+      - name: roles
+        label: '"I am" choices'
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Choice, type: string, required: true }
+          - { name: unit, label: Require a unit number, type: boolean, default: false }
+          - { name: subjects, label: Subject choices, type: string, list: true }
       - { name: form_endpoint, label: Formspree address, type: string }
