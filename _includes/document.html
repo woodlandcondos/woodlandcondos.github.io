@@ -1,0 +1,2 @@
+
+			<li><a href="{{ include.file.path | relative_url | escape }}"><span>{{ include.file.basename | replace: ' - ', ' – ' | replace: '-', ' ' | replace: '_', ' ' | escape }}</span><small>{{ include.file.extname | downcase | remove: '.' | upcase }}</small></a></li>
