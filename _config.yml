@@ -6,7 +6,7 @@ lang: en
 timezone: America/Chicago
 permalink: /news/:title/
 future: true
-exclude: [README.md]
+exclude: [README.md, CLAUDE.md]
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
