@@ -8,8 +8,12 @@ layout: default
 		<div class="cards">
 			{% for card in s.about %}
 			<div class="card">
+				{% if card.icon == 'home' %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg>
+				{% elsif card.icon == 'no-smoking' %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M5.5 5.5l13 13M6 13h5M14.5 13H18M15 10c0-2-2-1.5-2-3.5"/></svg>
+				{% elsif card.icon == 'calendar' %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M8 15l3 3 5-5"/></svg>{% endif %}
 				<h2>{{ card.title | escape }}</h2>
-				<p>{{ card.text | escape }}</p>
+				{% if card.big and card.big != '' %}<p class="big">{{ card.big | escape }}{% if card.big_label and card.big_label != '' %} <span>{{ card.big_label | escape }}</span>{% endif %}</p>{% endif %}
+				<p class="text">{{ card.text | escape }}</p>
 			</div>
 			{% endfor %}
 		</div>

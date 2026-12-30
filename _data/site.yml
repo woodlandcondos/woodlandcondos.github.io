@@ -10,8 +10,17 @@ subjects:
   - Other
 about:
   - title: Our Community
+    icon: home
+    big: "101"
+    big_label: homes
     text: Woodland Condominiums was founded in 1980 in Decatur, Illinois. Today, our community includes 101 homes, with 51 owner-occupied units.
   - title: Smoke-Free Community
+    icon: no-smoking
+    big: Zero
+    big_label: indoor smoking
     text: Woodland Condominiums is smoke-free. Smoking is permitted outdoors and on balconies, but is prohibited inside units and in all common areas.
   - title: Board Meetings
+    icon: calendar
+    big: 2nd
+    big_label: Tuesday of every month
     text: The association board meets monthly, on the second Tuesday. Owners are welcome to attend, stay informed, and share their questions and ideas.

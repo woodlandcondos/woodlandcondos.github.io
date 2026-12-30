@@ -39,6 +39,16 @@ content:
         list: true
         fields:
           - { name: title, label: Title, type: string, required: true }
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values:
+                - { value: home, label: House }
+                - { value: no-smoking, label: No smoking }
+                - { value: calendar, label: Calendar }
+          - { name: big, label: Large number or short word, type: string }
+          - { name: big_label, label: Words under the large number, type: string }
           - { name: text, label: Text, type: text, required: true }
       - { name: contact_intro, label: Text above the contact form, type: text }
       - { name: subjects, label: Subject choices, type: string, list: true }
