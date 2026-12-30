@@ -27,10 +27,11 @@ section{padding:88px 0}
 .about h1,.section-title{font-size:clamp(2rem,5vw,3rem);text-align:center;margin-bottom:48px}
 .about{background:var(--tan)}
 .about h1{color:var(--green)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding-right:6px}
-.card{position:relative;padding:36px;border-radius:12px;background:var(--green);color:#fff;box-shadow:6px 6px 0 var(--sage)}
-.card:nth-child(3n+2){background:var(--sage);color:#2b2723;box-shadow:6px 6px 0 var(--green)}
-.card:nth-child(3n){background:var(--taupe);box-shadow:6px 6px 0 var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{position:relative;padding:36px;border-radius:12px;background:var(--green);color:#fff;--accent:var(--sage)}
+.card:nth-child(3n+2){background:var(--sage);color:#2b2723;--accent:var(--green)}
+.card:nth-child(3n){background:var(--taupe);--accent:var(--tan)}
+.card::after{content:"";position:absolute;inset:10px;border:1px solid var(--accent);border-radius:6px;pointer-events:none}
 .card h2{font-size:1.125rem;font-weight:600}
 .card p{margin:0}
 .icon{display:block;width:40px;height:40px;margin:0 0 16px -3px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
