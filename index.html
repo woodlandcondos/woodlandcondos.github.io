@@ -32,15 +32,16 @@ layout: default
 	<div class="wrap narrow">
 		<h2 class="section-title">Documents</h2>
 		{% assign types = '.pdf,.doc,.docx,.xls,.xlsx,.txt' | split: ',' %}
-		{% comment %}Files outside a folder come first, then each folder in /documents gets its own heading.{% endcomment %}
+		{% comment %}Files outside a folder come first, then each folder in /documents gets its own heading that opens to show its files.{% endcomment %}
 		{% assign files = site.static_files | sort: 'path' %}
 		{% capture loose %}{% for f in files %}{% assign ext = f.extname | downcase %}{% assign parts = f.path | split: '/' %}{% if parts[1] == 'documents' and parts.size == 3 and types contains ext %}{% include document.html file=f %}{% endif %}{% endfor %}{% endcapture %}
 		{% assign folder = '' %}
 		{% capture grouped %}{% for f in files %}{% assign ext = f.extname | downcase %}{% assign parts = f.path | split: '/' %}{% if parts[1] == 'documents' and parts.size > 3 and types contains ext %}{% if parts[2] != folder %}{% if folder != '' %}
-		</ul>{% endif %}{% assign folder = parts[2] %}
-		<h3>{{ folder | replace: '-', ' ' | replace: '_', ' ' | escape }}</h3>
+		</ul></details>{% endif %}{% assign folder = parts[2] %}
+		<details>
+		<summary><h3>{{ folder | replace: '-', ' ' | replace: '_', ' ' | escape }}</h3></summary>
 		<ul>{% endif %}{% include document.html file=f %}{% endif %}{% endfor %}{% if folder != '' %}
-		</ul>{% endif %}{% endcapture %}
+		</ul></details>{% endif %}{% endcapture %}
 		{% if loose contains '<li>' %}<ul>{{ loose }}
 		</ul>{% endif %}{{ grouped }}
 		{% unless loose contains '<li>' or grouped contains '<li>' %}<p class="empty">No documents have been posted yet.</p>{% endunless %}

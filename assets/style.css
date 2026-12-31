@@ -53,9 +53,17 @@ time{font-size:.9rem;color:#6a625a}
 .pager .older{margin-left:auto}
 
 .docs{background:var(--stone)}
-.docs ul{list-style:none;margin:0;padding:0;background:var(--cream);border:1px solid #d5dbd3;border-radius:12px;overflow:hidden}
-.docs h3{font-size:1.5rem;font-weight:800;color:var(--green);margin:0 0 16px}
-.docs ul+h3{margin-top:40px}
+.docs ul{list-style:none;margin:0;padding:0}
+.docs .narrow>ul,.docs details{background:var(--cream);border:1px solid #d5dbd3;border-radius:12px;overflow:hidden}
+.docs ul+details,.docs details+details{margin-top:16px}
+.docs summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;list-style:none;cursor:pointer}
+.docs summary::-webkit-details-marker{display:none}
+.docs summary:hover{background:#fff}
+.docs summary:focus-visible{outline-offset:-3px}
+.docs summary::after{content:"";flex:none;width:10px;height:10px;margin:-6px 4px 0 0;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.docs [open] summary::after{margin-top:6px;transform:rotate(225deg)}
+.docs [open] ul{border-top:1px solid #d5dbd3}
+.docs h3{font-size:1.25rem;font-weight:700;color:var(--green)}
 .docs li+li{border-top:1px solid #e2ded6}
 .docs li a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 24px;text-decoration:none}
 .docs li a:hover{background:#fff}
