@@ -44,6 +44,7 @@ section{padding:88px 0}
 .post h3 a{text-decoration:none}
 .post h3 a:hover,.more:hover{text-decoration:underline}
 time{font-size:.9rem;color:#6a625a}
+.pin{margin-left:8px;padding-left:10px;border-left:1px solid var(--sage);font-size:.9rem;font-weight:600;color:var(--green)}
 .more{font-weight:600;color:var(--green)}
 .prose>:first-child{margin-top:0}
 .posts,.posts+.pager{max-width:760px;margin:0 auto}

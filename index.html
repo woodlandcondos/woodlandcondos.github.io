@@ -24,7 +24,8 @@ layout: default
 	<div class="wrap">
 		<h2 class="section-title">News &amp; Announcements</h2>
 		<div class="posts">
-		{% for post in site.posts limit: 6 %}{% include post.html post=post %}{% else %}<p class="empty">No announcements right now. Check back soon.</p>{% endfor %}
+		{% assign pinned = site.posts | where_exp: 'p', 'p.pinned == true' %}{% assign rest = site.posts | where_exp: 'p', 'p.pinned != true' %}{% assign posts = pinned | concat: rest %}
+		{% for post in posts limit: 6 %}{% include post.html post=post %}{% else %}<p class="empty">No announcements right now. Check back soon.</p>{% endfor %}
 		</div>
 		{% if site.posts.size > 6 %}<div class="pager"><a class="older" href="{{ '/news/' | relative_url }}">All news &rarr;</a></div>{% endif %}
 	</div>

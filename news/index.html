@@ -7,6 +7,7 @@ permalink: /news/
 	<div class="wrap narrow">
 		<a class="back" href="{{ '/' | relative_url }}">&larr; Home</a>
 		<h1>News &amp; Announcements</h1>
-		{% for post in site.posts %}{% include post.html post=post %}{% else %}<p>No announcements right now. Check back soon.</p>{% endfor %}
+		{% assign pinned = site.posts | where_exp: 'p', 'p.pinned == true' %}{% assign rest = site.posts | where_exp: 'p', 'p.pinned != true' %}{% assign posts = pinned | concat: rest %}
+		{% for post in posts %}{% include post.html post=post %}{% else %}<p>No announcements right now. Check back soon.</p>{% endfor %}
 	</div>
 </section>
