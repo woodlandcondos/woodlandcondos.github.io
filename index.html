@@ -21,10 +21,12 @@ layout: default
 </section>
 
 <section id="news" class="news">
-	<div class="wrap narrow">
+	<div class="wrap">
 		<h2 class="section-title">News &amp; Announcements</h2>
-		{% for post in site.posts limit: 5 %}{% include post.html post=post %}{% else %}<p class="empty">No announcements right now. Check back soon.</p>{% endfor %}
-		{% if site.posts.size > 5 %}<div class="pager"><a class="older" href="{{ '/news/' | relative_url }}">All news &rarr;</a></div>{% endif %}
+		<div class="posts">
+		{% for post in site.posts limit: 6 %}{% include post.html post=post %}{% else %}<p class="empty">No announcements right now. Check back soon.</p>{% endfor %}
+		</div>
+		{% if site.posts.size > 6 %}<div class="pager"><a class="older" href="{{ '/news/' | relative_url }}">All news &rarr;</a></div>{% endif %}
 	</div>
 </section>
 
